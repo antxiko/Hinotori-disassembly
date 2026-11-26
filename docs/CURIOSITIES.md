@@ -1,15 +1,17 @@
-# Findings
+# Curiosities
+
+## Findings
 
 What the code hides. Each item carries the address where it is and how it is
 known: **measured in openMSX** (with RAM or VRAM dumps) or **from the code**
 (read, not played).
 
-## With King Kong 2 next to it, it boots King Kong 2 and saves its game
+### With King Kong 2 next to it, it boots King Kong 2 and saves its game
 
 At power-on, `p00:5DFF` reads the other slots with `RDSLT` looking for three
 signatures (`p00:5E78`): six bytes at `0x7FFA` (the Game Master, RC-735), the
 header `'CD' 07 45 FF` at `0x4010` (King Kong 2, RC-745) and six bytes at
-`0xBFFA` (Q*bert, RC-746). With **King Kong 2**, `0xC110` = 2 and INIT goes
+`0xBFFA` (Q\*bert, RC-746). With **King Kong 2**, `0xC110` = 2 and INIT goes
 to `p09:B880`:
 
 1. it reads King Kong 2's INIT from the other slot (its word at `0x4002`) and
@@ -29,19 +31,19 @@ King Kong 2 boots (the PC runs at `0xF1xx`, `0xFD9F` = `jp 0xF220`), and
 pressing F4 while playing sets `0xF106` = 1 and `0xF107` = 1 and «SAVE MODE /
 INPUT FILE NAME» appears on its screen.
 
-## With Q*bert or the Game Master, a menu and the STOP key
+### With Q\*bert or the Game Master, a menu and the STOP key
 
 With either of the other two, `0xC110` = 1. Pressing SPACE on the title,
 `p00:46B1` goes to state 9 instead of starting: a menu with START GAME, MODIFY
 STAGE NUMBER and MODIFY PLAYER NUMBER, where the stage (`0xC115`) and the
 lives (`0xC117`) are typed with the number keys. **Measured in openMSX** with
-Q*bert in slot B: the menu, built here from the ROM, gives 0 bytes different.
+Q\*bert in slot B: the menu, built here from the ROM, gives 0 bytes different.
 
 And the interrupt, with `0xC110` not 0, watches the **STOP** key
 (`p00:4124`): the game freezes and the PSG goes quiet until the next press.
 **From the code.**
 
-## The cheat passwords
+### The cheat passwords
 
 **F1** pauses; **HOME** shows the game's password and **HOME** again lets you
 type one. `p06:B85E` compares it with the 17 strings at `p06:B8A0`; each
@@ -75,7 +77,7 @@ of the game and a check (`p06:B7EE`: the XOR of all the characters has to be
 before storing it: it can never match. «Measured» means it was typed in
 openMSX (`tools/omsx_guion.tcl`) and the change was seen in RAM.
 
-## The stages wrap round, and the only way out is a torii
+### The stages wrap round, and the only way out is a torii
 
 The columns of a stage are joined at the sides: leaving column 2 on the right
 you come into column 0, and leaving 0 on the left, into 2 (`p01:6522`,
@@ -83,22 +85,22 @@ you come into column 0, and leaving 0 on the left, into 2 (`p01:6522`,
 0 (`p00:580E`). The only way out is the stage's torii. **From the tables and
 the code.**
 
-## 18 gates, and a route that is not straight
+### 18 gates, and a route that is not straight
 
 The table at `p09:A269` has 18 six-byte gates. 0-5 are the stages' torii and
 lead to their room; 6-13, the rooms', lead to the next stage, except that
 room 3 has another one back to **stage 1**, room 5 another back to **stage
 2**, and room 6's leads to **stage 4**. Gates 14-17 lead to area `0x18`,
 which does not exist: no list of things uses them. The whole route is in
-[The game](THE-GAME.md). **From the tables.**
+[The game](THE-GAME.html). **From the tables.**
 
-## The stage jump
+### The stage jump
 
 F5 opens a map of the six stages (`p02:8555`). Carrying item 14 (`0xC884`),
 the cursor keys choose one (`0xC887`) and SPACE jumps there, using one up
 (`p02:859F`); you arrive through column 1 (`p01:65CF`). **From the code.**
 
-## Another version of five bosses, never used
+### Another version of five bosses, never used
 
 From `p07:7457` to `p08:82B3` there are 18 strips in a row in the sprite RLE
 (`p00:4A8D`), and right behind them, up to `0x85B3`, 768 bytes of sprites that
@@ -136,7 +138,7 @@ room 2, 26; room 3, 27; room 5, 28; room 6, 29— and not one sprite of these
 figures. The stage-4 room has no boss: it only loads set 35 and the flame
 (`tools/figuras.py coteja_salas`).
 
-## The phoenix in the last room asks for five jewels
+### The phoenix in the last room asks for five jewels
 
 In the stage-6 room, a few seconds after going in, the game goes to state 18
 (`0xC100` = `0x12`) and the phoenix appears in a window with this message,
@@ -152,13 +154,13 @@ Now, go." **Measured in openMSX**, going in with none.
 these were figures nobody uses. The data is not used, but five of them are
 bosses that do appear, in another drawing.
 
-## The header for other cartridges
+### The header for other cartridges
 
 At `0x4010`: `'C'`, `'D'` and a list of addresses in this game's RAM. No code
 in Hinotori reads it. King Kong 2 carries another one like it in the same
 place, and that is what Hinotori looks for in it to know it is there.
 
-## The ending credits, and a cheat named after a designer
+### The ending credits, and a cheat named after a designer
 
 The ending scrolls the credits up from the bottom of the screen line by line
 (`p06:AF12`, with the pointer list at `p06:AB23`). Transcribed from the ROM,
@@ -175,10 +177,36 @@ as they are:
 METALSLAVE, the nickname of one of the designers, is also one of the cheat
 passwords: the one that fills up the energy. **Measured in the ROM.**
 
-## A comparison for Gao that can never match
+### A comparison for Gao that can never match
 
 When looking at Gao's token (`p02:86F7`), the code keeps the high nibble (`and
 0xF0`) and compares with 0x28 (`p02:86FC`): it can never be equal, because the
 low nibble is always 0. It makes no difference: both paths go to the same place
 (`p02:8703`) and the next comparison (with 0x20) covers tokens 0x20 to 0x2F.
 *It comes from the code; no effect in the game.*
+
+## Open questions
+
+What is not solved, said as it is.
+
+- **The route has not been walked.** The gates come from the table at
+  `p09:A269` and from the lists of things; we have not gone through a torii
+  in openMSX.
+- **Area `0x18`.** Gates 14-17 lead to it, and it is in none of the 24-area
+  tables. No list of things places those gates.
+- **How the game ends.** The stage-6 room asks for five heart jewels (see
+  Findings): where they are and what happens when you carry them has not
+  been measured. Rooms 3, 5 and 6 send you back to stages already
+  crossed; what decides the ending has not been read yet (state 12 is set by
+  `0xC4DA`, written by ENDDEMOGAMITAINA and by someone else).
+- **METALSLAVE**: it was typed while Gao was dying and could not be measured;
+  the code (`p06:B92E`) sets energy `0xC845` to 200.
+- **The STOP key** with Q\*bert or the Game Master next to it: from the code,
+  not tried.
+- **The enemies' colour.** The sprites of the sets are in two tones: the
+  colour is set by the code of each type and has not been worked out type by
+  type.
+- **The unused version of five bosses** (`p07:7457`, `p08:82B3`): whether
+  it is an earlier drawing, and what the other two figures were.
+- **Items 18 to 32** are drawn with nearly empty icons from the sheet of the
+  dumped stages; their icons may be uploaded at another moment.

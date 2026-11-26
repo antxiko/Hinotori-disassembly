@@ -89,154 +89,6 @@ PORTADA = {
     ),
 }
 
-HALLAZGOS = {
-    "es": [
-        ("Con King Kong 2 al lado, arranca King Kong 2 y le graba la partida",
-         "<p>Al encender, <code>p00:5DFF</code> mira las otras ranuras. Si "
-         "encuentra la cabecera de <b>King Kong 2</b> (<code>'CD' 07 45</code> "
-         "en <code>0x4010</code>), Hinotori no arranca: copia el INIT de King "
-         "Kong 2 a <code>0xF120</code>, se engancha a la interrupci&oacute;n "
-         "con 170 bytes suyos copiados a <code>0xF220</code> "
-         "(<code>p09:B925</code>) y salta a King Kong 2. Jugando, "
-         "<b>F4 graba</b> la partida en cinta y <b>F5 la carga</b>, con las "
-         "rutinas de cinta de la BIOS y el c&oacute;digo de "
-         "<code>p09:B9CF</code>.</p><p>Visto en openMSX con los dos "
-         "cartuchos: arranca King Kong 2 y, con F4, sale &laquo;SAVE MODE / "
-         "INPUT FILE NAME&raquo; dentro de su pantalla.</p>"),
-        ("Con Q*bert o el Game Master, un men&uacute; para elegir fase",
-         "<p>Si al lado hay un <b>Q*bert</b> (RC-746) o un <b>Game Master</b> "
-         "(RC-735), que reconoce por seis bytes de su final "
-         "(<code>p00:5E78</code>), al pulsar ESPACIO en el t&iacute;tulo sale "
-         "un men&uacute;: START GAME, MODIFY STAGE NUMBER y MODIFY PLAYER "
-         "NUMBER (<code>p00:4735</code>), para empezar en otra fase y con "
-         "otras vidas. Y la tecla STOP congela el juego "
-         "(<code>p00:4124</code>).</p><p>El men&uacute;, visto en openMSX con "
-         "Q*bert al lado y montado aqu&iacute; desde la ROM (0 bytes "
-         "distintos). Lo de STOP sale del c&oacute;digo; no lo hemos "
-         "probado.</p>"),
-        ("17 contrase&ntilde;as de truco, y una que no se puede escribir",
-         "<p>Con F1 (pausa), HOME y HOME se escribe una contrase&ntilde;a. "
-         "Adem&aacute;s de las que guardan la partida, hay <b>17 de truco</b> "
-         "en <code>p06:B8A0</code>, cada una seguida del c&oacute;digo que "
-         "hace, y cada una vale una vez por partida (<code>0xC600</code>). "
-         "GAOOOOOOOOOOH da 10 vidas; ILOVEHINOTORI, invencible; "
-         "NANDANANDANANDA, no se pierden vidas; FULLITEMDAYOON, "
-         "KINOOOIHITODANE y SUPERBALL llenan objetos; METALSLAVE, toda la "
-         "vida; ENDDEMOGAMITAINA ense&ntilde;a el final&hellip;</p><p>Una, "
-         "&laquo;aaaaa&raquo;, <b>no se puede escribir</b>: "
-         "<code>p06:B5AB</code> pasa lo tecleado a may&uacute;sculas. Quince "
-         "probadas en openMSX con el cambio medido en la RAM.</p>"),
-        ("Las fases dan la vuelta",
-         "<p>Cada fase son <b>tres columnas</b> de 256 puntos de ancho y 1.536 "
-         "de alto. Saliendo por un lado se entra por el otro "
-         "(<code>p01:653A</code>: de la columna 2 a la 0 y al rev&eacute;s), y "
-         "por arriba el mapa vuelve a empezar (<code>0xFF</code> en "
-         "<code>p00:57BF</code>). Solo se sale por un <b>torii</b>, que lleva "
-         "a la sala de la fase.</p><p>Sale de las tablas y del c&oacute;digo; "
-         "el mapa de cada fase, cotejado contra la pantalla de openMSX.</p>"),
-        ("18 puertas, y dos salas que te devuelven atr&aacute;s",
-         "<p>Las puertas est&aacute;n en <code>p09:A269</code>: &aacute;rea, "
-         "fila y sitio de llegada. De cada fase se va a su sala y de la sala a "
-         "la fase siguiente, pero la sala 3 tiene dos salidas (a la fase 4 o "
-         "<b>de vuelta a la 1</b>) y la 5 tambi&eacute;n (a la 6 o a la 2); "
-         "la de la sala 6 lleva a la fase 4. Las cuatro &uacute;ltimas puertas "
-         "llevan al &aacute;rea <code>0x18</code>, que no existe.</p><p>Sale "
-         "de las tablas; no lo hemos jugado.</p>"),
-        ("El objeto que salta de fase",
-         "<p>Con F5 sale un mapa de las seis fases; si se lleva el objeto 14, "
-         "con los cursores se elige una y con ESPACIO se salta a ella, "
-         "gastando uno (<code>p02:8555</code>). HOIHOIHOINOHOI da nueve.</p>"
-         "<p>Sale del c&oacute;digo; el truco s&iacute; se ha medido "
-         "(<code>0xC884</code> = 9).</p>"),
-        ("Un truco con el nombre de un dise&ntilde;ador",
-         "<p>Los cr&eacute;ditos del final (<code>p06:AB23</code>) firman "
-         "con apodos: ULTRAMAN ADACHI, DARENANDA SUZUKI, 27INCH NAGAE, MOAI "
-         "SASAKI&hellip; y METALSLAVE NAOKI, dise&ntilde;ador. METALSLAVE es "
-         "tambi&eacute;n la contrase&ntilde;a de truco que llena la vida.</p>"
-         "<p>Medido en la ROM; los cr&eacute;ditos, transcritos en Hallazgos.</p>"),
-        ("Otra versi&oacute;n de cinco jefes, que no se usa",
-         "<p>De <code>p07:7457</code> a <code>p08:82B3</code> hay 18 tiras en el "
-         "RLE de los sprites y, detr&aacute;s, 768 bytes sin comprimir que no "
-         "carga nadie: ninguna lista ni el cargador de las cosas los nombran. "
-         "Abiertos son siete figuras, y <b>cinco son jefes del juego dibujados "
-         "de otra manera</b>: la bestia, el monstruo de un ojo, la cara, el "
-         "demonio y el guerrero de varios brazos, sin un sprite en com&uacute;n "
-         "con los que cargan las salas.</p><p>Medido en la ROM. La primera "
-         "versi&oacute;n de esto dec&iacute;a que no eran de nadie: "
-         "corregido.</p>"),
-    ],
-    "en": [
-        ("With King Kong 2 next to it, it boots King Kong 2 and saves its game",
-         "<p>At power-on, <code>p00:5DFF</code> looks at the other slots. If "
-         "it finds the <b>King Kong 2</b> header (<code>'CD' 07 45</code> at "
-         "<code>0x4010</code>), Hinotori does not start: it copies King Kong "
-         "2's INIT to <code>0xF120</code>, hooks the interrupt with 170 bytes "
-         "of its own copied to <code>0xF220</code> (<code>p09:B925</code>) and "
-         "jumps to King Kong 2. While playing, <b>F4 saves</b> the game to "
-         "tape and <b>F5 loads it</b>, with the BIOS tape routines and the "
-         "code at <code>p09:B9CF</code>.</p><p>Seen in openMSX with both "
-         "cartridges: King Kong 2 boots and F4 brings up &laquo;SAVE MODE / "
-         "INPUT FILE NAME&raquo; inside its screen.</p>"),
-        ("With Q*bert or the Game Master, a menu to choose the stage",
-         "<p>If there is a <b>Q*bert</b> (RC-746) or a <b>Game Master</b> "
-         "(RC-735) next to it, recognised by six bytes at its end "
-         "(<code>p00:5E78</code>), pressing SPACE on the title brings up a "
-         "menu: START GAME, MODIFY STAGE NUMBER and MODIFY PLAYER NUMBER "
-         "(<code>p00:4735</code>), to start on another stage and with other "
-         "lives. And the STOP key freezes the game (<code>p00:4124</code>).</p>"
-         "<p>The menu, seen in openMSX with Q*bert next to it and built here "
-         "from the ROM (0 bytes different). The STOP key comes from the code; "
-         "we have not tried it.</p>"),
-        ("17 cheat passwords, and one that cannot be typed",
-         "<p>F1 (pause), HOME and HOME let you type a password. Besides the "
-         "ones that save the game, there are <b>17 cheats</b> at "
-         "<code>p06:B8A0</code>, each followed by the code it runs, and each "
-         "works once per game (<code>0xC600</code>). GAOOOOOOOOOOH gives 10 "
-         "lives; ILOVEHINOTORI, invincibility; NANDANANDANANDA, no lives lost; "
-         "FULLITEMDAYOON, KINOOOIHITODANE and SUPERBALL fill up items; "
-         "METALSLAVE, full energy; ENDDEMOGAMITAINA shows the "
-         "ending&hellip;</p><p>One, &laquo;aaaaa&raquo;, <b>cannot be "
-         "typed</b>: <code>p06:B5AB</code> turns what you type into capitals. "
-         "Fifteen tried in openMSX, with the change measured in RAM.</p>"),
-        ("The stages wrap round",
-         "<p>Every stage is <b>three columns</b> 256 pixels wide and 1,536 "
-         "high. Leaving by one side you come in by the other "
-         "(<code>p01:653A</code>: from column 2 to 0 and back), and at the top "
-         "the map starts again (<code>0xFF</code> in <code>p00:57BF</code>). "
-         "The only way out is a <b>torii</b>, which leads to the stage's "
-         "room.</p><p>It comes from the tables and the code; the map of each "
-         "stage is checked against the openMSX screen.</p>"),
-        ("18 gates, and two rooms that send you back",
-         "<p>The gates are at <code>p09:A269</code>: area, row and arrival "
-         "point. Every stage leads to its room and every room to the next "
-         "stage, but room 3 has two exits (to stage 4 or <b>back to 1</b>) and "
-         "so does room 5 (to 6 or to 2); room 6's leads to stage 4. The last "
-         "four gates lead to area <code>0x18</code>, which does not "
-         "exist.</p><p>It comes from the tables; we have not played it.</p>"),
-        ("The item that jumps between stages",
-         "<p>F5 brings up a map of the six stages; carrying item 14, the "
-         "cursor keys choose one and SPACE jumps there, using one up "
-         "(<code>p02:8555</code>). HOIHOIHOINOHOI gives nine.</p><p>It comes "
-         "from the code; the cheat itself was measured "
-         "(<code>0xC884</code> = 9).</p>"),
-        ("A cheat named after a designer",
-         "<p>The ending credits (<code>p06:AB23</code>) are signed with "
-         "nicknames: ULTRAMAN ADACHI, DARENANDA SUZUKI, 27INCH NAGAE, MOAI "
-         "SASAKI&hellip; and METALSLAVE NAOKI, designer. METALSLAVE is also "
-         "the cheat password that fills up the energy.</p><p>Measured in the "
-         "ROM; the credits are transcribed in Findings.</p>"),
-        ("Another version of five bosses, never used",
-         "<p>From <code>p07:7457</code> to <code>p08:82B3</code> there are 18 "
-         "strips in the sprite RLE and, behind them, 768 uncompressed bytes "
-         "that nothing loads: no list and not the loader of the sets names "
-         "them. Opened, they are seven figures, and <b>five are bosses of the "
-         "game drawn another way</b>: the beast, the one-eyed monster, the "
-         "face, the demon and the warrior with several arms, with not a sprite "
-         "in common with the ones the rooms load.</p><p>Measured in the ROM. "
-         "The first version of this said they belonged to nobody: "
-         "corrected.</p>"),
-    ],
-}
 
 # La cabecera: el rotulo del titulo, dibujado desde la ROM (tools/titulo.py)
 LOGOTIPO = "rotulo.png"
@@ -302,3 +154,45 @@ GALERIA = [
      "The Konami logo: 1-bit letters at <code>p09:AB3C</code> put together "
      "by <code>p01:6710</code>. 0 bytes different."),
 ]
+ESTILO = '\n:root{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;--linea:#23262e;\n  --rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}\n@media (prefers-color-scheme:light){:root{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;\n  --panel:#f7f6f2;--linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}}\n:root[data-theme="dark"]{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;\n  --linea:#23262e;--rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}\n:root[data-theme="light"]{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;--panel:#f7f6f2;\n  --linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}\n*{box-sizing:border-box}\nbody{margin:0;background:var(--fondo);color:var(--tinta);padding:0 1.25rem 6rem;\n  font:15px/1.7 ui-monospace,"SF Mono",Menlo,Consolas,monospace}\n.w{max-width:1120px;margin:0 auto}\n.n{max-width:68ch}\nh1,h2,h3,h4{font-weight:400;text-wrap:balance}\na{color:var(--cyan)}\nimg{image-rendering:pixelated;max-width:100%;height:auto;display:block}\nheader.top{display:flex;flex-direction:column;align-items:center;gap:1.5rem;\n  padding:4rem 0 2rem;text-align:center}\nheader.top img{width:min(100%,642px)}\n.claim{max-width:60ch;color:var(--suave);font-size:1.05rem}\n.claim b{color:var(--tinta);font-weight:400}\n.ficha{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.5rem;width:100%;\n  font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);\n  border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:.85rem 0}\n.ficha b{color:var(--rojo);font-weight:400}\nnav{display:flex;flex-wrap:wrap;gap:1.25rem;justify-content:center;padding:1.25rem 0;\n  font-size:12px;letter-spacing:.08em;text-transform:uppercase}\nnav a{color:var(--suave);text-decoration:none;border-bottom:1px solid transparent}\nnav a:hover,nav a:focus{color:var(--tinta);border-bottom-color:var(--rojo)}\nnav.docs{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);\n  margin-bottom:1rem}\nsection{margin-top:4.5rem;scroll-margin-top:1rem}\nsection>h2{font-size:1rem;letter-spacing:.1em;text-transform:uppercase;\n  border-left:3px solid var(--rojo);padding-left:.9rem;margin:0 0 1.5rem}\n.cifras{display:grid;gap:1px;background:var(--linea);border:1px solid var(--linea);\n  grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}\n.cifra{background:var(--panel);padding:1.1rem}\n.cifra b{display:block;font-size:1.7rem;color:var(--oro);font-weight:400;\n  font-variant-numeric:tabular-nums;line-height:1.2}\n.cifra span{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--suave)}\n.hall{border-top:1px solid var(--linea);padding-top:1.75rem;margin-top:2.5rem}\n.hall:first-of-type{border-top:0;padding-top:0;margin-top:0}\n.hall h3{margin:0 0 .75rem;font-size:1.15rem;color:var(--rojo)}\n.hall h4{color:var(--oro);margin:1.5rem 0 .5rem;font-size:.95rem}\n.hall p{margin:0 0 1rem}\npre.asm{background:var(--panel);border-left:2px solid var(--verde);margin:1.25rem 0;\n  padding:1rem 1.1rem;overflow-x:auto;font-size:13px;line-height:1.6;color:var(--tinta)}\n.par{display:grid;gap:1.25rem;grid-template-columns:1fr}\n@media(min-width:820px){.par{grid-template-columns:1fr 1fr}}\n.par figure{margin:0}\ntable{border-collapse:collapse;width:100%;margin:1.25rem 0;font-size:13px;display:block;\n  overflow-x:auto}\nth,td{text-align:left;padding:.5rem .75rem;border-bottom:1px solid var(--linea)}\nth{color:var(--suave);font-weight:400;font-size:11px;letter-spacing:.07em;text-transform:uppercase}\ntd.num{font-variant-numeric:tabular-nums;color:var(--oro)}\n.nivel{margin-top:2rem}\n.nivel h3{margin:0 0 .9rem;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase}\n.nivel em{color:var(--cyan);font-style:normal}\n.sep{color:var(--suave);margin:0 .6rem}\n.rejilla{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}\n.rejilla figure{margin:0;background:var(--panel);box-shadow:0 0 0 1px var(--linea)}\n.rejilla figcaption{display:flex;justify-content:space-between;padding:.45rem .65rem;\n  font-size:11px;color:var(--suave);border-top:1px solid var(--linea)}\n.dir{font-variant-numeric:tabular-nums;color:var(--verde)}\nfooter{margin-top:5rem;padding-top:1.5rem;border-top:1px solid var(--linea);\n  color:var(--suave);font-size:12px}\n\n/* Aviso de trabajo en curso: tiene que verse antes que las cifras, porque un\n   100% mal leido hace mas dano que no ponerlo. */\n.aviso{background:#3a2a10;border-left:3px solid var(--oro);margin:1.5rem auto;\n  padding:1rem 1.2rem;max-width:900px;border-radius:4px}\n.aviso p{margin:0;color:var(--tinta);font-size:15px;line-height:1.65}\n.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));\n  gap:1.5rem;margin:1.5rem 0}\n.galeria figure{margin:0}\n.galeria img{width:100%;height:auto;image-rendering:pixelated;\n  border:1px solid var(--linea);border-radius:3px}\n.galeria figcaption{color:var(--suave);font-size:13px;margin-top:.5rem}\naudio{display:block;width:100%;max-width:640px;margin:.75rem 0 1.5rem}\n'
+
+EDITOR = 'Konami'
+
+# La portada: las cifras y el pie tal como estaban
+for _i, _c in {'es': ([('100 %', 'del binario explicado'), ('1.944', 'rutinas con nombre'), ('40,4 %', 'del listado comentado'), ('32.229', 'bytes de código'), ('98.843', 'bytes de datos'), ('0', 'bytes sin identificar')], 'El cartucho en cifras', 'Esto es trabajo de documentación y preservación: el código y los gráficos siguen siendo de sus autores y de Konami, y la imagen del cartucho no se distribuye.'), 'en': ([('100%', 'of the binary explained'), ('1,944', 'named routines'), ('40.4%', 'of the listing commented'), ('32,229', 'bytes of code'), ('98,843', 'bytes of data'), ('0', 'bytes unidentified')], 'The cartridge in numbers', 'This is documentation and preservation work: the code and artwork still belong to their authors and to Konami, and the cartridge image is not distributed.')}.items():
+    PORTADA[_i]["cifras"] = _c[0]
+    PORTADA[_i]["h_num"] = _c[1]
+    PORTADA[_i]["pie_leg"] = _c[2]
+
+PAGINAS = [
+    [('THE-GAME.html', 'EL-JUEGO.html', 'The game', 'El juego',
+      'what the game is and how it plays',
+      'qu&eacute; es el juego y c&oacute;mo se juega'),
+     ('THE-PICTURES.html', 'LAS-IMAGENES.html', 'What the cartridge draws', 'Lo que el cartucho dibuja',
+      'every picture drawn from the ROM, with its caption',
+      'todas las im&aacute;genes dibujadas desde la ROM, con su pie'),
+     ('THE-MUSIC.html', 'LA-MUSICA.html', 'The music', 'La m&#250;sica',
+      'the tunes, from its own sound engine',
+      'las m&uacute;sicas, de su propio motor de sonido')],
+    [('CURIOSITIES.html', 'CURIOSIDADES.html', 'Curiosities', 'Curiosidades',
+      'what turned up when taking it apart, and what is still open',
+      'lo que apareci&oacute; al desmontarlo y lo que queda abierto')],
+    [('UNDER-THE-HOOD.html', 'POR-DENTRO.html', 'Under the hood', 'Por dentro',
+      'getting started, the cartridge, the code and the emulator',
+      'empezar, el cartucho, el c&oacute;digo y el emulador')],
+]
+
+VIEJAS = {
+    'FINDINGS.html': 'CURIOSITIES.html',
+    'HALLAZGOS.html': 'CURIOSIDADES.html',
+    'GETTING-STARTED.html': 'UNDER-THE-HOOD.html',
+    'EMPEZAR.html': 'POR-DENTRO.html',
+    'IN-THE-EMULATOR.html': 'UNDER-THE-HOOD.html',
+    'EN-EL-EMULADOR.html': 'POR-DENTRO.html',
+    'OPEN-QUESTIONS.html': 'CURIOSITIES.html',
+    'PREGUNTAS-ABIERTAS.html': 'CURIOSIDADES.html',
+    'THE-CARTRIDGE.html': 'UNDER-THE-HOOD.html',
+    'EL-CARTUCHO.html': 'POR-DENTRO.html',
+    'THE-CODE.html': 'UNDER-THE-HOOD.html',
+    'EL-CODIGO.html': 'POR-DENTRO.html',
+}

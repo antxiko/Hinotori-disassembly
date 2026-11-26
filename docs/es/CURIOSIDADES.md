@@ -1,15 +1,17 @@
-# Hallazgos
+# Curiosidades
+
+## Hallazgos
 
 Lo que el código esconde. Cada cosa lleva la dirección donde está y cómo se
 sabe: **medido en openMSX** (con los volcados de RAM o VRAM) o **sale del
 código** (leído, sin jugarlo).
 
-## Con King Kong 2 al lado, arranca King Kong 2 y le graba la partida
+### Con King Kong 2 al lado, arranca King Kong 2 y le graba la partida
 
 Al encender, `p00:5DFF` lee con `RDSLT` las otras ranuras buscando tres
 firmas (`p00:5E78`): seis bytes en `0x7FFA` (el Game Master, RC-735), la
 cabecera `'CD' 07 45 FF` en `0x4010` (King Kong 2, RC-745) y seis bytes en
-`0xBFFA` (Q*bert, RC-746). Con **King Kong 2**, `0xC110` = 2 y INIT se va a
+`0xBFFA` (Q\*bert, RC-746). Con **King Kong 2**, `0xC110` = 2 y INIT se va a
 `p09:B880`:
 
 1. lee de la otra ranura el INIT de King Kong 2 (su palabra `0x4002`) y copia
@@ -29,20 +31,20 @@ arranca King Kong 2 (el PC corre en `0xF1xx`, `0xFD9F` = `jp 0xF220`), y al
 pulsar F4 jugando `0xF106` = 1, `0xF107` = 1 y en su pantalla sale
 «SAVE MODE / INPUT FILE NAME».
 
-## Con Q*bert o el Game Master, un menú y la tecla STOP
+### Con Q\*bert o el Game Master, un menú y la tecla STOP
 
 Con cualquiera de los otros dos, `0xC110` = 1. Al pulsar ESPACIO en el
 título, `p00:46B1` va al estado 9 en vez de empezar: un menú con START GAME,
 MODIFY STAGE NUMBER y MODIFY PLAYER NUMBER, donde se teclea la fase
 (`0xC115`) y las vidas (`0xC117`) con las teclas de números. **Medido en
-openMSX** con Q*bert en la ranura B: el menú, montado aquí desde la ROM, da
+openMSX** con Q\*bert en la ranura B: el menú, montado aquí desde la ROM, da
 0 bytes distintos.
 
 Y la interrupción, con `0xC110` distinto de 0, mira la tecla **STOP**
 (`p00:4124`): el juego se congela y el PSG se calla hasta la siguiente
 pulsación. **Sale del código.**
 
-## Las contraseñas de truco
+### Las contraseñas de truco
 
 Con **F1** se pausa; con **HOME** sale la contraseña de la partida y con
 **HOME** otra vez se escribe una. `p06:B85E` la compara con las 17 cadenas de
@@ -77,7 +79,7 @@ teclea antes de guardarlo: nunca puede coincidir. «Medido» es que se ha
 tecleado en openMSX (`tools/omsx_guion.tcl`) y se ha visto el cambio en la
 RAM.
 
-## Las fases dan la vuelta, y solo se sale por un torii
+### Las fases dan la vuelta, y solo se sale por un torii
 
 Las columnas de una fase se unen por los lados: saliendo por la derecha de
 la 2 se entra en la 0, y por la izquierda de la 0 en la 2 (`p01:6522`,
@@ -85,24 +87,24 @@ la 2 se entra en la 0, y por la izquierda de la 0 en la 2 (`p01:6522`,
 vuelve a la fila 0 (`p00:580E`). Se sale solo por el torii de la fase.
 **Sale de las tablas y del código.**
 
-## 18 puertas, y un camino que no es recto
+### 18 puertas, y un camino que no es recto
 
 La tabla de `p09:A269` tiene 18 puertas de seis bytes. Las 0-5 son los torii
 de las fases y llevan a su sala; las 6-13, las de las salas, llevan a la fase
 siguiente, salvo que la sala 3 tiene otra que vuelve a la **fase 1**, la sala
 5 otra que vuelve a la **fase 2**, y la de la sala 6 lleva a la **fase 4**.
 Las 14-17 llevan al área `0x18`, que no existe: ninguna lista de cosas las
-usa. El recorrido entero está en [El juego](EL-JUEGO.md). **Sale de las
+usa. El recorrido entero está en [El juego](EL-JUEGO.html). **Sale de las
 tablas.**
 
-## El salto de fase
+### El salto de fase
 
 F5 abre un mapa de las seis fases (`p02:8555`). Si se lleva el objeto 14
 (`0xC884`), los cursores eligen una (`0xC887`) y ESPACIO salta allí, gastando
 uno (`p02:859F`); se llega por la columna 1 (`p01:65CF`). **Sale del
 código.**
 
-## Otra versión de cinco jefes, que no se usa
+### Otra versión de cinco jefes, que no se usa
 
 De `p07:7457` a `p08:82B3` hay 18 tiras seguidas en el RLE de los sprites
 (`p00:4A8D`), y justo detrás, hasta `0x85B3`, 768 bytes de sprites sin
@@ -140,7 +142,7 @@ torii), la VRAM lleva entero el juego de sprites de su jefe —sala 1, cosa
 solo sprite de estas figuras. La sala de la fase 4 no tiene jefe: solo carga
 la cosa 35 y la llama (`tools/figuras.py coteja_salas`).
 
-## El fénix de la última sala pide cinco joyas
+### El fénix de la última sala pide cinco joyas
 
 En la sala de la fase 6, a los pocos segundos de entrar, el juego pasa al
 estado 18 (`0xC100` = `0x12`) y sale el fénix en una ventana con este
@@ -157,13 +159,13 @@ ninguna.
 hallazgo decía que eran figuras que no usa nadie. Los datos no se usan, pero
 cinco son jefes que sí salen, con otro dibujo.
 
-## La cabecera para otros cartuchos
+### La cabecera para otros cartuchos
 
 En `0x4010`: `'C'`, `'D'` y una lista de direcciones de la RAM de este juego.
 Ningún código de Hinotori la lee. King Kong 2 lleva otra igual en el mismo
 sitio, y es lo que Hinotori busca en él para saber que está.
 
-## Los créditos del final, y un truco con nombre de diseñador
+### Los créditos del final, y un truco con nombre de diseñador
 
 El final sube los créditos línea a línea por abajo de la pantalla
 (`p06:AF12`, con la lista de punteros de `p06:AB23`). Transcritos de la ROM,
@@ -180,10 +182,34 @@ tal cual:
 METALSLAVE, el apodo de uno de los diseñadores, es también una de las
 contraseñas de truco: la que llena la vida. **Medido en la ROM.**
 
-## Una comparación de Gao que no se puede cumplir
+### Una comparación de Gao que no se puede cumplir
 
 Al mirar la ficha de Gao (`p02:86F7`), el código deja el nibble alto (`and 0xF0`)
 y compara con 0x28 (`p02:86FC`): no puede ser igual, porque el nibble bajo es
 siempre 0. Da igual: los dos caminos van al mismo sitio (`p02:8703`) y la
 comparación siguiente (con 0x20) cubre las fichas 0x20 a 0x2F. *Sale del
 código; sin efecto en el juego.*
+
+## Preguntas abiertas
+
+Lo que no está resuelto, dicho tal cual.
+
+- **El camino no se ha recorrido jugando.** Las puertas salen de la tabla de
+  `p09:A269` y de las listas de cosas; no hemos cruzado un torii en openMSX.
+- **El área `0x18`.** Las puertas 14-17 llevan a ella, que no está en
+  ninguna tabla de 24 áreas. Ninguna lista de cosas pone esas puertas.
+- **Cómo se acaba el juego.** La sala de la fase 6 pide cinco joyas del
+  corazón (ver Hallazgos): dónde están y qué pasa al llevarlas no se ha
+  medido. Las salas 3, 5 y 6 devuelven a fases ya
+  pasadas; lo que decide el final no está leído todavía (el estado 12 lo
+  pone `0xC4DA`, que escribe ENDDEMOGAMITAINA y alguien más).
+- **METALSLAVE**: se tecleó con Gao muriendo y no se pudo medir; el código
+  (`p06:B92E`) pone la vida `0xC845` a 200.
+- **La tecla STOP** con Q\*bert o el Game Master al lado: sale del código, no
+  se ha probado.
+- **El color de los bichos.** Los sprites de las cosas van en dos tonos: el
+  color lo pone el código de cada tipo y no está sacado tipo a tipo.
+- **La versión que no se usa de cinco jefes** (`p07:7457`, `p08:82B3`): si
+  es un dibujo anterior, y qué eran las otras dos figuras.
+- **Los objetos del 18 al 32** se pintan con iconos casi vacíos en la hoja
+  de las fases volcadas; puede que sus iconos se suban en otro momento.

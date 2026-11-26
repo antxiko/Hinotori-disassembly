@@ -121,9 +121,9 @@ the stages and, with item 14, lets you jump to another (`p02:8555`).
 
 ![The menu](imagenes/menu.png)
 
-With Q*bert or the Game Master in another slot, SPACE on the title opens this
+With Q\*bert or the Game Master in another slot, SPACE on the title opens this
 menu (`p00:4705`): START GAME, MODIFY STAGE NUMBER and MODIFY PLAYER NUMBER.
-Seen in openMSX with Q*bert and built from the ROM: 0 bytes different.
+Seen in openMSX with Q\*bert and built from the ROM: 0 bytes different.
 
 ## The sound
 

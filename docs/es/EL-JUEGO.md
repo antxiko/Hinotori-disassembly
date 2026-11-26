@@ -123,9 +123,9 @@ de las fases y, con el objeto 14, deja saltar a otra (`p02:8555`).
 
 ![El menú](../imagenes/menu.png)
 
-Con Q*bert o el Game Master en otra ranura, ESPACIO en el título abre este
+Con Q\*bert o el Game Master en otra ranura, ESPACIO en el título abre este
 menú (`p00:4705`): START GAME, MODIFY STAGE NUMBER y MODIFY PLAYER NUMBER.
-Visto en openMSX con Q*bert y montado desde la ROM: 0 bytes distintos.
+Visto en openMSX con Q\*bert y montado desde la ROM: 0 bytes distintos.
 
 ## El sonido
 
